@@ -1,0 +1,94 @@
+{
+  "config": {
+    "H": 1360,
+    "eval_budget": 20000,
+    "inv_r1": 15000,
+    "inv_r2": 20000,
+    "lib2_status": "ON_HOLD",
+    "n_seeds": 12,
+    "phase": "phase2_val",
+    "protected_external_tasks_accessed": false,
+    "seeds": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012
+    ],
+    "strat_budget": 10000,
+    "strat_max_tasks": 12
+  },
+  "created_utc": "2026-12-15T14:51:15Z",
+  "environment": {
+    "build_flags": "gcc -O3 -shared -fPIC engine2.c -o engine2.so",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "machine": "x86_64",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "files": {
+    "domains/srbench_equations_adapter.py": {
+      "bytes": 3257,
+      "mtime_utc": "2026-12-15T14:16:08Z",
+      "sha256": "86e5fd97d9199db2f9a8f373dc82c0d12df2f348be61723fb04e0dda3adcf312"
+    },
+    "domains/sygus_strings_adapter.py": {
+      "bytes": 3507,
+      "mtime_utc": "2026-12-15T14:16:08Z",
+      "sha256": "2e1b93b2fcb991b8587d8101b8e0248d9ce2b130dc86c98a7c31b57690442601"
+    },
+    "experiments/analyze_successor.py": {
+      "bytes": 13568,
+      "mtime_utc": "2026-12-15T14:17:27Z",
+      "sha256": "b976de6b887fb371176e82f255309e8b3a3f22a5ab6e7287ad3b5a89be7bb435"
+    },
+    "experiments/run_causal_study.py": {
+      "bytes": 10661,
+      "mtime_utc": "2026-12-15T14:50:58Z",
+      "sha256": "e43e4ed5f06fe0f797b55a2d64dca1a9b1a35960ed806d1b54fdfb4b6edfc4aa"
+    },
+    "governance/freeze_protocol.py": {
+      "bytes": 5335,
+      "mtime_utc": "2026-12-15T14:17:56Z",
+      "sha256": "13fabc9680d19e902e5b53b5d7a6ca20bfb74465d36765163a99ce1632c1c1b7"
+    },
+    "governance/tamper_suite.py": {
+      "bytes": 3053,
+      "mtime_utc": "2026-12-15T14:17:56Z",
+      "sha256": "3857db138489b31ee4bc6f9cc7e7782076bfdcce679dc8cf5b401b6d1e3d73ce"
+    },
+    "src/domain_agnostic_core.py": {
+      "bytes": 16457,
+      "mtime_utc": "2026-12-15T14:16:08Z",
+      "sha256": "2eb81d24575de99216fa3129f27a977bc2a3d671bea59f97ee901c326765545c"
+    },
+    "src/eng2.py": {
+      "bytes": 5580,
+      "mtime_utc": "2026-12-15T14:07:49Z",
+      "sha256": "30db5d09ce17079287ec2588142bb9d283c4d3d3c6258fc344f8436d0d6903dc"
+    },
+    "src/engine2.c": {
+      "bytes": 12928,
+      "mtime_utc": "2026-12-15T14:07:49Z",
+      "sha256": "a72dea8a6cb20cad68adc02e9fc94dd623e735b626627ad6c3d1449974e27888"
+    },
+    "src/engine2.so": {
+      "bytes": 41632,
+      "mtime_utc": "2026-12-15T14:08:17Z",
+      "sha256": "8607136e2fe86d4066d67299f2a87fe292702707e1e5290b0d2fdc4f1ff00c8c"
+    },
+    "src/successor.py": {
+      "bytes": 15999,
+      "mtime_utc": "2026-12-15T14:50:57Z",
+      "sha256": "af28ce6e70460bef70c19126c6e37e4472e1eab14ad46248740bf05a1bff4ec4"
+    }
+  },
+  "schema": "cain42-discop-freeze-v2"
+}

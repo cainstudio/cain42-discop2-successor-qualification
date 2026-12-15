@@ -1,0 +1,77 @@
+{
+  "standing_status": {
+    "AGI": "NOT ESTABLISHED",
+    "RSI": "EXPERIMENTAL",
+    "LEVEL_E": "NOT ESTABLISHED",
+    "independent_external_replications": 0
+  },
+  "study": "CAIN-42 DISCOP-2 Successor Qualification (Phase I Dev + Frozen Phase II Validation; Confirmatory Protected Phase III Gated on Authorization)",
+  "historical_discop1_preserved": "cainstudio/cain42-discop1-qualification (commit 5741d67, untouched)",
+  "lib2_status": "ON HOLD (ba63bccc, untouched)",
+  "gates": {
+    "Gate_A_Autonomous_Invention": {
+      "status": "PASSED",
+      "scope": "Internal Dev + Frozen Validation (12 fresh seeds, 100% blind rediscovery, complete human/autonomous attribution)",
+      "evidence": "With zero hardcoded inverses and zero HAND priors, autonomous injectivity probing rejected 100% of non-injective combiners, R1 synthesized 5.83 exact inverses/seed, and R2 recursively synthesized 2.17 deeper exact inverses/seed (total 8.00/seed across 12/12 frozen validation seeds, all passing 72-test left/right-inverse + adversarial counterexample checks). Human-authored engine/specification vs CAIN-autonomous generation/selection/validation strictly separated and logged per candidate in runs/phase2_val.jsonl.",
+      "supporting_artifacts": [
+        "governance/FROZEN_BEFORE_PHASE2_VAL.json",
+        "runs/phase2_val.jsonl",
+        "runs/phase2_val_analysis.json",
+        "verify_successor_offline.py"
+      ]
+    },
+    "Gate_B_Functional_Usefulness": {
+      "status": "PARTIAL",
+      "evidence": "In frozen Phase-II validation (12 seeds, 24,864 evals), L_G2_RECURSIVE achieves pooled solve 0.3345 (list=0.3500, arc1d=0.2222) vs A_PLAIN 0.2438 (cluster diff +0.0962, Holm p=0.0004, 12+/0- seeds) and vs frozen B_HAND 0.3288 (cluster diff +0.0053, 95% CI [-0.0174, 0.0274], Holm p=0.9449, 8+/00/4- seeds). On 1D-ARC, L_G2_RECURSIVE improves over BOTH A_PLAIN and B_HAND (0.2222 vs 0.1713) via autonomously discovered ROT inverse.",
+      "remaining_gap": "While L_G2 matches/slightly exceeds B_HAND on internal validation and decisively beats A_PLAIN, confirmatory proof on unseen external task families (SyGuS PBE, SRBench) has NOT yet been executed (awaiting authorization).",
+      "required_for_pass": "Preregistered confirmatory advantage on held-out external task families with zero leakage.",
+      "falsifier": "Null or negative solve-rate delta vs frozen baseline on SyGuS PBE or SRBench confirmatory sets."
+    },
+    "Gate_C_Causal_Contribution": {
+      "status": "PASSED",
+      "scope": "Internal Dev + Frozen 12-Seed 14-Arm Validation Matrix (24,864 evals)",
+      "evidence": "Frozen 14-arm validation establishes causal contribution of autonomous exactness-screened inventions with all competing explanations controlled: L_G2 beats A_PLAIN (+0.0962, Holm p=0.0004, 12+/0-), G_RANDOM_OPS (+0.0960, p=0.0001), H_RANDOM_SEARCH (+0.1537, p=0.0001), I_LIBLEARN (+0.1012, p=0.0001), and F_UNSCREENED_M1 (+0.0305, p=0.0007, proving exactness screening causally removes harmful non-injective operators). Negative twin controls are cleanly null (A_PLAIN_TWIN: -0.0002, B_HAND_TWIN: +0.0039).",
+      "supporting_artifacts": [
+        "governance/FROZEN_BEFORE_PHASE2_VAL.json",
+        "runs/phase2_val.jsonl",
+        "runs/phase2_val_analysis.json",
+        "verify_successor_offline.py"
+      ]
+    },
+    "Gate_D_Compute_Matched_Advantage": {
+      "status": "PARTIAL",
+      "evidence": "Under full actual spent-ops accounting (probe + R1 + val_R1 + R2 + val_R2 + strategy + rejected + eval; zero hidden costs): L_G2_RECURSIVE achieves actual spent-ops ratio 0.9226 vs A_PLAIN (+0.0962, Holm p=0.0004) \u2014 a decisive compute-matched advantage over operator-free search, random ops (0.9032), random search (0.8622), and library learning (0.8834). Against frozen B_HAND, L_G2_RECURSIVE achieves cluster diff +0.0053 (95% CI [-0.0174, 0.0274], Holm p=0.9449) at actual spent-ops ratio 0.9966 (L_G2 14427.6 vs B_HAND 14477.0 ops/task).",
+      "remaining_gap": "Over operator-free & non-handwritten baselines, actual spent-ops parity (<= 1.00) is ALREADY achieved in Phase-II validation. Against frozen B_HAND, the +0.05 SESOI confirmatory advantage is NOT established (difference is smaller than 0.05 on the saturated 47-primitive list DSL), and no protected confirmatory evaluation has yet been authorized.",
+      "required_for_pass": "Preregistered confirmatory advantage (>= 0.05 SESOI, Holm p < 0.0125) over the strongest relevant baseline at actual spent-ops ratio <= 1.00.",
+      "falsifier": "Actual spent-ops ratio > 1.00 or solve-rate delta < 0.05 against strongest baseline in confirmatory run."
+    },
+    "Gate_E_Unseen_Transfer": {
+      "status": "NOT STARTED",
+      "evidence": "Domain-agnostic core (src/domain_agnostic_core.py) passed synthetic sanity preflight on both Strings and Equations DSLs (zero protected data accessed). Real SyGuS PBE Strings and SRBench Ground-Truth Equations have NOT been downloaded, read, or evaluated.",
+      "remaining_gap": "Requires external design review, pre-access cryptographic freeze, explicit authorization, and confirmatory execution on BOTH SyGuS PBE Strings and SRBench Equations.",
+      "required_for_pass": "Independent statistically supported transfer (>= +0.05, Holm p < 0.0125, spent-ops ratio <= 1.00) on BOTH unseen external families.",
+      "falsifier": "Failure on either SyGuS PBE or SRBench (no blanket pass allowed)."
+    },
+    "Gate_F_Recursive_Improvement": {
+      "status": "PARTIAL",
+      "evidence": "MAJOR MECHANISTIC BREAKTHROUGH on internal frozen validation (12 fresh seeds): feeding R1 exact inverses into R2 bidirectional synthesis causally improved the inverse-invention process itself! L_G2 discovered 8.00 exact inverses/seed vs K_G2_NO_INHERIT_REGS (6.08/seed; diff +1.917, 12+/00/0-, p1=0.0002) and M_NONREC_COMPUTE (6.58/seed; diff +1.417, 10+/20/0-, p1=0.0010), with 24/26 R2 exact inverses directly synthesized using R1's invented regression operators at LOWER inverse-discovery ops per exact inverse (32747 vs 45591 for K_NO_REGS and 41743 for M_NONREC). Downstream held-out delta: L_G2 vs M_NONREC = +0.0144 (p1=0.0665, ratio=1.0095); L_G2 vs K_NO_REGS = +0.0052 (p1=0.3348, ratio=1.0195).",
+      "remaining_gap": "Gate F requires transfer of recursive improvement BEYOND the original development family (SyGuS PBE & SRBench) in a preregistered confirmatory run, and downstream solve-rate lift from R2 over R1/K_NO_REGS on list+arc1d is modest (< 0.05 SESOI because only ~2 additional combiners MADD/ROT remain invertible beyond R1's 6).",
+      "required_for_pass": "Preregistered confirmatory recursive improver-level AND downstream advantage at <= 1.00x actual compute transferring to unseen external task families.",
+      "falsifier": "R2 failing to outperform compute-matched non-recursive search or K_NO_REGS on unseen external task families."
+    },
+    "Gate_G_Independent_Reproduction": {
+      "status": "NOT STARTED",
+      "evidence": "0 unaffiliated external replications. Standalone zero-dependency replication kit and draft outreach targets prepared; zero external outreach sent (awaiting authorization).",
+      "remaining_gap": "Requires authorization for external outreach, external design review, and independent execution by >=2 unaffiliated laboratories.",
+      "required_for_pass": ">=2 unaffiliated external laboratories independently execute the frozen confirmatory protocol and publish auditable matching results.",
+      "falsifier": "External replications failing to reproduce headline contrasts within preregistered tolerances."
+    },
+    "Gate_H_Reproducibility_And_Governance": {
+      "status": "PARTIAL",
+      "evidence": "RESOLVED BOTH earlier DISCOP-1 freeze imperfections for Phase-II validation: (1) Pre-launch Sectigo RFC-3161 TSA timestamp (2026-12-15T14:51:15Z local / Dec 15 14:51:16 GMT TSA) strictly precedes Phase-II launch (2026-12-15T14:53:27Z); (2) Compiled binary src/engine2.so, gcc version, build flags, Python version, config, and seed list are all frozen in FROZEN_BEFORE_PHASE2_VAL.json; (3) Deliberate tamper suite passed 7/7 (6/6 mutations rejected); (4) Isolated offline verifier passes 100%; (5) LIB-2 untouched on hold; zero protected tasks accessed.",
+      "remaining_gap": "Governance system is proven on Phase-II internal validation, but Gate H PASS requires applying this exact sealed governance & pre-access freeze to the confirmatory Phase-III protected-family experiments.",
+      "required_for_pass": "Complete sealed pre-access freeze, TSA timestamp, isolated verifier pass, and tamper-suite verification on the authorized confirmatory study.",
+      "falsifier": "Any post-launch hash mismatch, pre-freeze protected-data access, or missed tamper mutation."
+    }
+  }
+}

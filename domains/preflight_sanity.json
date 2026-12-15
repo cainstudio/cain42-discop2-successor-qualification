@@ -1,0 +1,526 @@
+{
+  "sygus_pbe_strings_preflight": {
+    "domain": "sygus_pbe_strings_preflight",
+    "total_slots": 12,
+    "injective_slots": [
+      [
+        "concat",
+        0
+      ],
+      [
+        "concat",
+        1
+      ],
+      [
+        "rev",
+        0
+      ],
+      [
+        "rot",
+        1
+      ],
+      [
+        "wrap",
+        0
+      ],
+      [
+        "wrap",
+        1
+      ]
+    ],
+    "rejected_noninjective": [
+      [
+        "drop",
+        1
+      ],
+      [
+        "take",
+        1
+      ],
+      [
+        "upper",
+        0
+      ],
+      [
+        "lower",
+        0
+      ],
+      [
+        "trim",
+        0
+      ],
+      [
+        "drop_both",
+        1
+      ]
+    ],
+    "r1_inverses": [
+      [
+        "concat",
+        1,
+        "drop(len(v),x)"
+      ],
+      [
+        "rev",
+        0,
+        "rev(x)"
+      ],
+      [
+        "wrap",
+        1,
+        "drop_both(len(v),x)"
+      ]
+    ],
+    "r2_inverses": [
+      [
+        "rot",
+        1,
+        "rev(rot(v,rev(x)))"
+      ]
+    ],
+    "r2_used_r1_reg": 1,
+    "ops": {
+      "probe": 320,
+      "invent_r1": 1703,
+      "val_r1": 528,
+      "invent_r2": 1598,
+      "val_r2": 240
+    },
+    "provenance": [
+      {
+        "round": "R1",
+        "combiner": "concat",
+        "slot": 0,
+        "decision": "NOT_FOUND",
+        "ops": 420
+      },
+      {
+        "round": "R1",
+        "combiner": "concat",
+        "slot": 1,
+        "expr": "drop(len(v),x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 187,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "rev",
+        "slot": 0,
+        "expr": "rev(x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 1,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "rot",
+        "slot": 1,
+        "decision": "NOT_FOUND",
+        "ops": 265
+      },
+      {
+        "round": "R1",
+        "combiner": "wrap",
+        "slot": 0,
+        "decision": "NOT_FOUND",
+        "ops": 415
+      },
+      {
+        "round": "R1",
+        "combiner": "wrap",
+        "slot": 1,
+        "expr": "drop_both(len(v),x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 367,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R2",
+        "combiner": "concat",
+        "slot": 0,
+        "decision": "NOT_FOUND",
+        "ops": 594
+      },
+      {
+        "round": "R2",
+        "combiner": "rot",
+        "slot": 1,
+        "expr": "rev(rot(v,rev(x)))",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 353,
+        "used_reg": true,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R2",
+        "combiner": "wrap",
+        "slot": 0,
+        "decision": "NOT_FOUND",
+        "ops": 626
+      }
+    ]
+  },
+  "srbench_equations_preflight": {
+    "domain": "srbench_equations_preflight",
+    "total_slots": 15,
+    "injective_slots": [
+      [
+        "add",
+        0
+      ],
+      [
+        "add",
+        1
+      ],
+      [
+        "sub",
+        0
+      ],
+      [
+        "sub",
+        1
+      ],
+      [
+        "mul",
+        0
+      ],
+      [
+        "mul",
+        1
+      ],
+      [
+        "div",
+        0
+      ],
+      [
+        "div",
+        1
+      ],
+      [
+        "neg",
+        0
+      ],
+      [
+        "sqrt",
+        0
+      ],
+      [
+        "exp",
+        0
+      ],
+      [
+        "log",
+        0
+      ],
+      [
+        "inv",
+        0
+      ]
+    ],
+    "rejected_noninjective": [
+      [
+        "sq",
+        0
+      ],
+      [
+        "abs",
+        0
+      ]
+    ],
+    "r1_inverses": [
+      [
+        "add",
+        0,
+        "sub(x,v)"
+      ],
+      [
+        "add",
+        1,
+        "sub(x,v)"
+      ],
+      [
+        "sub",
+        0,
+        "add(x,v)"
+      ],
+      [
+        "sub",
+        1,
+        "sub(v,x)"
+      ],
+      [
+        "mul",
+        0,
+        "div(x,v)"
+      ],
+      [
+        "mul",
+        1,
+        "div(x,v)"
+      ],
+      [
+        "div",
+        0,
+        "mul(x,v)"
+      ],
+      [
+        "div",
+        1,
+        "div(v,x)"
+      ],
+      [
+        "neg",
+        0,
+        "neg(x)"
+      ],
+      [
+        "exp",
+        0,
+        "log(x)"
+      ],
+      [
+        "log",
+        0,
+        "exp(x)"
+      ],
+      [
+        "inv",
+        0,
+        "inv(x)"
+      ]
+    ],
+    "r2_inverses": [
+      [
+        "sqrt",
+        0,
+        "mul(x,x)"
+      ]
+    ],
+    "r2_used_r1_reg": 1,
+    "ops": {
+      "probe": 628,
+      "invent_r1": 645,
+      "val_r1": 1756,
+      "invent_r2": 42,
+      "val_r2": 92
+    },
+    "provenance": [
+      {
+        "round": "R1",
+        "combiner": "add",
+        "slot": 0,
+        "expr": "sub(x,v)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 46,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "add",
+        "slot": 1,
+        "expr": "sub(x,v)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 46,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "sub",
+        "slot": 0,
+        "expr": "add(x,v)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 30,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "sub",
+        "slot": 1,
+        "expr": "sub(v,x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 49,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "mul",
+        "slot": 0,
+        "expr": "div(x,v)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 78,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "mul",
+        "slot": 1,
+        "expr": "div(x,v)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 78,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "div",
+        "slot": 0,
+        "expr": "mul(x,v)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 62,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "div",
+        "slot": 1,
+        "expr": "div(v,x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 81,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "neg",
+        "slot": 0,
+        "expr": "neg(x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 1,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "sqrt",
+        "slot": 0,
+        "expr": "sq(x)",
+        "decision": "REJECTED_INEXACT",
+        "ops": 4,
+        "used_reg": false,
+        "validation": {
+          "tot": 12,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "exp",
+        "slot": 0,
+        "expr": "log(x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 13,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "log",
+        "slot": 0,
+        "expr": "exp(x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 10,
+        "used_reg": false,
+        "validation": {
+          "tot": 26,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R1",
+        "combiner": "inv",
+        "slot": 0,
+        "expr": "inv(x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 19,
+        "used_reg": false,
+        "validation": {
+          "tot": 48,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      },
+      {
+        "round": "R2",
+        "combiner": "sqrt",
+        "slot": 0,
+        "expr": "mul(x,x)",
+        "decision": "ACCEPTED_EXACT",
+        "ops": 26,
+        "used_reg": true,
+        "validation": {
+          "tot": 22,
+          "left_acc": 1.0,
+          "right_acc": 1.0
+        }
+      }
+    ]
+  }
+}

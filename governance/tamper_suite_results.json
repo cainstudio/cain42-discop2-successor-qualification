@@ -1,0 +1,68 @@
+{
+  "all_passed": true,
+  "total": 7,
+  "passed_count": 7,
+  "tests": [
+    {
+      "test": "0_untampered_baseline",
+      "expected": "PASS",
+      "got": "PASS",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "1_flip_1byte_engine2_c",
+      "expected": "REJECT",
+      "got": "REJECT",
+      "passed": true,
+      "detail": [
+        "HASH_MISMATCH:src/engine2.c:expected=a72dea8a6cb2:actual=45419673a2fa"
+      ]
+    },
+    {
+      "test": "2_flip_1byte_engine2_so",
+      "expected": "REJECT",
+      "got": "REJECT",
+      "passed": true,
+      "detail": [
+        "HASH_MISMATCH:src/engine2.so:expected=8607136e2fe8:actual=2818f1857774"
+      ]
+    },
+    {
+      "test": "3_flip_1byte_successor_py",
+      "expected": "REJECT",
+      "got": "REJECT",
+      "passed": true,
+      "detail": [
+        "HASH_MISMATCH:src/successor.py:expected=af28ce6e7046:actual=f762b4acfce5"
+      ]
+    },
+    {
+      "test": "4_modify_seed_config_in_manifest",
+      "expected": "REJECT",
+      "got": "REJECT",
+      "passed": true,
+      "detail": [
+        "TSA_DIGEST_MISMATCH:tsa=364d1ecbc5dfaca6:manifest=e389fc95199d3c68"
+      ]
+    },
+    {
+      "test": "5_post_launch_freeze_timestamp",
+      "expected": "REJECT",
+      "got": "REJECT",
+      "passed": true,
+      "detail": [
+        "TIMESTAMP_VIOLATION:freeze(2026-12-15T14:51:15Z)>launch(2020-01-01T00:00:00Z)"
+      ]
+    },
+    {
+      "test": "6_delete_compiled_binary",
+      "expected": "REJECT",
+      "got": "REJECT",
+      "passed": true,
+      "detail": [
+        "MISSING:src/engine2.so"
+      ]
+    }
+  ]
+}
