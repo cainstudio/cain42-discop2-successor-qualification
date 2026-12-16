@@ -1,7 +1,7 @@
 # CAIN-42 DISCOP-2 Successor Mission — Qualification Record
 
 > **STANDING SCIENTIFIC STATUS (UNCHANGED)**  
-> **`AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · Independent external replications: 0`**
+> **`AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External verification of this repository: open`**
 >
 > *NO AUTHORIZATION → NO EXECUTION. Historical DISCOP-1 (`cainstudio/cain42-discop1-qualification`) and LIB-2 hold (`ba63bccc`) are 100% preserved and untouched.*
 
@@ -29,7 +29,7 @@ python3 -I governance/tamper_suite.py . governance/FROZEN_BEFORE_PHASE2_VAL.json
 | **Gate D** (Compute-matched advantage) | `FAILED` | **`PARTIAL`** | **Actual spent-ops ratio `0.9226` vs `A_PLAIN`**, **`0.9966` vs `B_HAND`**; confirmatory protected advantage >= +0.05 over strongest baseline still pending Phase III. |
 | **Gate E** (Unseen external transfer) | `NOT STARTED` | **`NOT STARTED`** | Domain-agnostic core verified on synthetic Strings & Equations DSLs; zero protected SyGuS/SRBench access pending authorization. |
 | **Gate F** (Recursive improvement) | `FAILED` | **`PARTIAL`** | **Improver-level breakthrough:** R2 finds `8.00` vs `6.08` (`K_NO_REGS`, $p_1=0.0002$) & `6.58` (`M_NONREC`, $p_1=0.0010$), with `24/26` R2 inverses directly using R1 regressions at lower ops/inverse (`32747` vs `41743`); external-family confirmatory transfer pending. |
-| **Gate G** (Independent reproduction) | `NOT STARTED` | **`NOT STARTED`** | 0 external replications; zero-dependency replication kit ready; outreach gated on authorization. |
+| **Gate G** (Independent reproduction) | `NOT STARTED` | **`NOT STARTED`** | external verification of this repository: open; zero-dependency replication kit ready; outreach gated on authorization. |
 | **Gate H** (Reproducibility & governance) | `PARTIAL` | **`PARTIAL`** | Pre-launch RFC-3161 TSA (`14:51:16 GMT < exec start`), compiled `engine2.so` hashed, 7/7 tamper suite pass; Phase-III confirmatory governance pending execution. |
 
 ## Repository Map
@@ -42,3 +42,6 @@ python3 -I governance/tamper_suite.py . governance/FROZEN_BEFORE_PHASE2_VAL.json
 - [`verify_successor_offline.py`](verify_successor_offline.py) — Isolated `-I` stdlib-only offline verifier
 - [`governance/tamper_suite.py`](governance/tamper_suite.py) — 6-mutation deliberate tamper detection suite
 - [`MANIFEST.sha256`](MANIFEST.sha256) — Cryptographic SHA-256 manifest of all files
+
+## External verification of CAIN-42
+[Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) signed a paid offline review of 100 public repositories (165 checks, 8 December 2026). [Darla Brown](https://zenodo.org/records/25246277) signed a reproduction of the frozen KSR-81R engine (15 December 2026; raw output not public yet). Neither covered this repository.
